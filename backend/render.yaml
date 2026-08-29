@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: vedaai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.6
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: DATA_DIR
+        value: ./data
+      - key: MAX_UPLOAD_MB
+        value: "10"

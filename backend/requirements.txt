@@ -1,0 +1,10 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.13.4
+pydantic-settings==2.15.0
+PyMuPDF==1.24.10
+Pillow==10.4.0
+google-genai==2.20.0
+json-repair==0.63.4
+python-dotenv==1.0.1
